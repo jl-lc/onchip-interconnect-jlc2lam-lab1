@@ -14,13 +14,13 @@ VFLAGS = -DDATA_PATH=\"../$(DATA_PATH)\" -DTRACE_FILE=\"output.hex\" -DMAX_TEST_
 
 ifeq ($(VCD), 1)
 VFLAGS+= --trace
-_CFLAGS+= -DVCD -DVCD_FILE=$(VCD_FILE_STR) 
+_CFLAGS+= -DVCD -DVCD_FILE_STR=\"$(VCD_FILE_STR)\"
 endif
 
 verilator-compile: $(SRC) tb/test_base.cpp
 	mkdir -p $(SIM_DIR)
 	verilator $(VFLAGS) \
-		-CFLAGS $(_CFLAGS) \
+		-CFLAGS "$(_CFLAGS)" \
 		-Irtl \
 		-Itb \
 		--clk clk \
@@ -29,7 +29,7 @@ verilator-compile: $(SRC) tb/test_base.cpp
 		--exe tb/test_base.cpp \
 		-top-module top \
 		--Mdir $(SIM_DIR)
-	make -C $(SIM_DIR) -f V$(TOP).mk V$(TOP) 
+	make -C $(SIM_DIR) -f V$(TOP).mk V$(TOP)
 
 verilator-sim: verilator-compile
 	echo "Verilator Running Test"
