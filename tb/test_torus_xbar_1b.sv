@@ -4,7 +4,7 @@ module top (
     input wire clk,
     input wire rst
 );
-    
+
     reg [63:0] tests [`MAX_TEST_DEPTH];
     reg [63:0] cur_test;
 
@@ -30,11 +30,13 @@ module top (
     wire so;
     wire eo;
 
+    //verilator lint_off PINMISSING
     torus_xbar_1b dut(
-        .wtoe(cur_test`DUT_SIG_WTOE), .wtos(cur_test`DUT_SIG_WTOS), .ntos(cur_test`DUT_SIG_NTOS), 
-        .ni(cur_test`DUT_SIG_NI), .wi(cur_test`DUT_SIG_WI), .pi(cur_test`DUT_SIG_PI), 
+        .w2e(cur_test`DUT_SIG_WTOE), .w2s(cur_test`DUT_SIG_WTOS), .n2s(cur_test`DUT_SIG_NTOS),
+        .ni(cur_test`DUT_SIG_NI), .wi(cur_test`DUT_SIG_WI), .pi(cur_test`DUT_SIG_PI),
         .so(so), .eo(eo)
     );
+    //verilator lint_on PINMISSING
 
     integer __TEST_trace_fd;
     initial begin
