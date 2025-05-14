@@ -1,0 +1,23 @@
+{
+    "parameters": {},
+    "in_signals" : {
+        "wtoe": 1,
+        "wtos": 1,
+        "ntos": 1,
+        "ni": 1,
+        "wi": 1,
+        "pi": 1
+    },
+    "stim_sigs": {
+        "p2e": "not wtoe",
+        "w2e": "wtoe",
+        "w2s": "wtos and not(ntos)",
+        "n2s": "ntos",
+        "p2s": "not (wtos or ntos)",
+        "wi": "wi",
+        "pi": "pi",
+        "ni": "ni"
+    }
+}
+
+
