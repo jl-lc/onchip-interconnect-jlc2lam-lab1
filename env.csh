@@ -17,7 +17,7 @@ source /CMC/scripts/synopsys.lc.2019.12-SP2.csh
 source /CMC/scripts/mentor.aoi_cal_2022.3_26.14.csh
 source mentor.aoi_cal_2019.4_36.18.csh
 source /CMC/scripts/mentor.modelsim.10.7c.csh
-setenv PATH /zfsspare/opt/Xilinx/Vivado/2022.1/bin:${PATH}
+setenv PATH /zfsspare/opt/Xilinx/Vivado/2024.2/bin:${PATH}
 setenv PATH /usr/bin:${PATH}
 setenv PATH /usr/local/bin:${PATH}
 setenv LD_LIBRARY_PATH /usr/lib/x86_64-linux-gnu/:lib64:/usr/lib64:/lib:/usr/lib:${LD_LIBRARY_PATH}
