@@ -4,6 +4,9 @@
 
 #ifdef VCD
 #include "verilated_vcd_c.h"
+#define STR(s) #s
+#define XSTR(s) STR(s)
+#define VCD_FILE XSTR(VCD_FILE_STR)
 #endif
 
 #include "svdpi.h"
@@ -35,13 +38,13 @@ public:
         Verilated::traceEverOn(true);
         this->trace = new VerilatedVcdC;
         this->top->trace(trace,99);
-        this->trace->open(VCD_FILE_STR);
+        this->trace->open(VCD_FILE);
 #endif
     }
 
     virtual ~Tb_Base(){
 #ifdef VCD
-        tfp->close();
+        trace->close();
 #endif
         delete top;
         delete ctx;
