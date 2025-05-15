@@ -1,24 +1,32 @@
-#!/bin/zsh
+#!/bin/tcsh
 
+#Run the FPGA synthesis/implementation
 make fpga-run
 
+#Change to the FPGA directory
 cd fpga
-# Check FPGA results
-gold_lut=`cat fpga-par-utilization.golden.txt | grep "Slice LUTs" | head -n 1 | cut -d"|" -f 3 | sed s/\ //g` 
-gold_ff=`cat fpga-par-utilization.golden.txt | grep "Slice Registers" | head -n 1 | cut -d"|" -f 3 | sed s/\ //g` 
-synth_lut=`cat fpga-par-utilization.txt | grep "Slice LUTs" | head -n 1 | cut -d"|" -f 3 | sed s/\ //g` 
-synth_ff=`cat fpga-par-utilization.txt | grep "Slice Registers" | head -n 1 | cut -d"|" -f 3 | sed s/\ //g` 
+
+#Extract golden and synthesized utilization data
+set gold_lut  = `cat fpga-par-utilization.golden.txt | grep "Slice LUTs"    | head -n 1 | cut -d"|" -f 3 | sed 's/ //g'`
+set gold_ff   = `cat fpga-par-utilization.golden.txt | grep "Slice Registers" | head -n 1 | cut -d"|" -f 3 | sed 's/ //g'`
+set synth_lut = `cat fpga-par-utilization.txt        | grep "Slice LUTs"    | head -n 1 | cut -d"|" -f 3 | sed 's/ //g'`
+set synth_ff  = `cat fpga-par-utilization.txt        | grep "Slice Registers" | head -n 1 | cut -d"|" -f 3 | sed 's/ //g'`
+
+#Change back to the parent directory
 cd ..
 
-diff_lut=`expr 100 \* \( $synth_lut - $gold_lut \) \/ \( 1 + $gold_lut \)`
-diff_ff=`expr 100 \* \( $synth_ff - $gold_ff \) \/ \( 1 + $gold_ff \)`
+#Calculate percentage differences using expr
+set diff_lut = `expr 100 \* \( $synth_lut - $gold_lut \) / \( 1 + $gold_lut \)`
+set diff_ff  = `expr 100 \* \( $synth_ff - $gold_ff \) / \( 1 + $gold_ff \)`
 
-if [[ $synth_lut -eq 0 || $diff_lut -gt 2 || $diff_ff -gt 2 ]]; then util=0; else util=10; fi
+#Determine utilization grade
+set util = 0 # Default to 0
+if ( $synth_lut == 0 || $diff_lut > 2 || $diff_ff > 2 ) then
+    set util = 0
+else
+    set util = 10
+endif
 
-# Check FPGA timing
-#timing_met=`grep "MET" fpga-par-timing.txt | wc -l`
-#slack=`cat fpga-par-timing.txt | grep Slack | cut -d" " -f11 | cut -d"n" -f1`
-#if [[ $timing_met -eq 1 || $slack -gt -0.3 ]]; then timing=5 else timing=0; fi
-
-# max 10
+#Output the grade
+echo "If you see 'GRADE,10' then you're good! :)"
 echo "GRADE,$util"

@@ -1,23 +1,25 @@
-#!/bin/zsh
+#!/bin/tcsh
 
+#Run the ASIC flow
 make asic-run
 
+#Enter the results directory
 cd asic
-# Check ASIC area results
-gold_area=`cat asic-post-par-area.golden.rpt | grep "torus_xbar_1b" | tr -s ' ' | cut -d" " -f3` 
-par_area=`cat asic-post-par-area.rpt | grep "torus_xbar_1b" | tr -s ' ' | cut -d" " -f3` 
-cd ..
 
-diff_area=$((100 * ( $par_area - $gold_area ) / $gold_area))
+#Extract the "golden" area and the new area
+set gold_area = `grep "torus_xbar_1b" asic-post-par-area.golden.rpt | tr -s ' ' | cut -d" " -f3`
+set par_area  = `grep "torus_xbar_1b" asic-post-par-area.rpt        | tr -s ' ' | cut -d" " -f3`
 
-if [[ $par_area -eq 0 || $diff_area -gt 2 ]]; then util=0; else util=10; fi
+#Compute percentage difference using bc (handles floats)
+set diff_area = `echo "scale=4; 100 * ($par_area - $gold_area) / $gold_area" | bc`
 
-# Check ASIC timing results
-#timing_met=`cat asic-post-par-timing.rpt | grep "slack" | grep "MET" | wc -l`
-#slack=`cat asic-post-par-timing.rpt | grep "slack"  | tr -s ' ' | cut -d" " -f4`
-#if [[ $timing_met -eq 1 || $slack -gt -0.3 ]]; then timing=50 else timing=0; fi
-#
-#echo "$util,$timing"
+#Determine utilization score (max 10)
+if ( $par_area == 0 || `echo "$diff_area > 2" | bc` ) then
+    set util = 0
+else
+    set util = 10
+endif
 
-# max 10
+#Output the final grade
+echo "If you see 'GRADE,10' then you're good! :)"
 echo "GRADE,$util"
