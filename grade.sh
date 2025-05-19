@@ -3,14 +3,18 @@
 echo "INCLUDE tech.lib" > cds.lib
 echo "DEFINE ece720t7 ./ece720t7" >> cds.lib
 
-source env_fixed.csh
+cp ~/ece720t7-f24/labs-admin/lab1-sol/grade_*.sh .
+cp ~/ece720t7-f24/labs-admin/lab1-sol/asic/*.runset asic/
 
-./grade_verilator.csh
-./grade_fpga.csh
-./grade_asic.csh
+source env.csh
 
-#TODO still need to port these
-#./grade_schematic.csh
-#./grade_lvs.csh
-#./grade_drc.csh
-#./grade_pex.csh
+rm -f grade.csv
+touch grade.csv
+
+./grade_verilator.sh
+./grade_fpga.sh
+./grade_asic.sh
+./grade_schematic.sh
+./grade_lvs.sh
+./grade_drc.sh
+./grade_pex.sh
