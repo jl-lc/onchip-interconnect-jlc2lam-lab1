@@ -42,7 +42,7 @@ asic-run:
 	cd asic; dc_shell-xg-t -f asic-synth.tcl; innovus -64 -no_gui -files asic-par.tcl; cd ..
 
 schex:
-	ocean -nograph -norecurse < fullcustom/schematic2hspice.ocn
+	./ocean_wrapper.sh fullcustom/schematic2hspice.ocn
 	cp ./simulation/torus_xbar_1b/hspiceD/schematic/netlist/input.ckt spice/torus_xbar_1b_schematic.sp
 
 schematic-spice-sim:
