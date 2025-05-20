@@ -1,4 +1,4 @@
-*drcRulesFile: /home/nachiket/ece720t7-f24/manuals/fullcustom-impl/calibre_no_full_chip_checks.drc
+*drcRulesFile: calibre_no_full_chip_checks.drc
 *drcRunDir: ./drc
 *drcLayoutPaths: torus_xbar_1b.calibre.db
 *drcLayoutPrimary: torus_xbar_1b

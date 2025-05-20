@@ -28,7 +28,7 @@ endif
 
 #Output the grades in CSV format
 echo "If you see 'GRADE,10,5' then you're good! :)"
-echo "GRADE,$sim_grade,$lint_grade"
+echo "GRADE,$sim_grade,$lint_grade" | tee -a grade.csv
 
 #Clean up the temporary lint file
 rm lint.txt

@@ -19,7 +19,6 @@ source /CMC/scripts/synopsys.lc.2019.12-SP2.csh
 source /CMC/scripts/mentor.aoi_cal_2022.3_26.14.csh
 source /CMC/scripts/mentor.modelsim.10.7c.csh
 source /CMC/scripts/synopsys.pts.2019.03-SP3.csh
-source calibre.csh
 
 setenv PATH /zfsspare/opt/oss-cad-suite/bin/:${PATH}
 setenv PATH /usr/bin:${PATH}
@@ -28,8 +27,6 @@ setenv PATH /usr/local/bin:${PATH}
 setenv LD_LIBRARY_PATH /usr/lib/x86_64-linux-gnu/:lib64:/usr/lib64:/lib:/usr/lib:${LD_LIBRARY_PATH}
 
 cp -p /CMC/kits/tsmc_65nm/CRN65GP/PDK_OA/display.drf ./display.drf
-
-setenv MGC_HOME /CMC/tools/mentor/aoi_cal_2022.4_37.20
 
 setenv CMC_CDS_IC_HOME /CMC/tools/cadence/IC23.10.050_lnx86/tools/
 echo "# Do not modify." > tech.lib

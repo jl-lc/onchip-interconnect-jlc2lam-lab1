@@ -63,6 +63,7 @@ drc-step:
 	mkdir -p ./drc
 	strmout -library ece720t7 -topCell torus_xbar_1b -view layout -strmFile output.gds
 	cp output.gds ./drc/torus_xbar_1b.calibre.db
+	cp ./fullcustom/calibre_no_full_chip_checks.drc ./drc/
 	calibre -gui -drc -runset fullcustom/ece720.drc.runset -batch > fullcustom/cmdline.drc.txt
 
 pex-step:

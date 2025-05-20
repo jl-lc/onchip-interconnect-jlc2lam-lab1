@@ -1,11 +1,16 @@
-#!/bin/zsh 
+#!/bin/tcsh
 
 make lvs-step
 
 # Check LVS output
-lvs_clean=`cat fullcustom/cmdline.lvs.txt | grep -c "LVS completed. CORRECT"`
+set lvs_clean = `cat fullcustom/cmdline.lvs.txt | grep -c "LVS completed. CORRECT"`
 
-if [[ $lvs_clean -eq 1 ]]; then lvs=15 else lvs=0; fi
+if ( $lvs_clean == 1 ) then
+    set lvs = 15
+else
+    set lvs = 0
+endif
 
 # max15
-echo "GRADE,$lvs"
+echo "If you see 'LVS_GRADE,15' then you're good! :)"
+echo "GRADE,$lvs" | tee -a grade.csv

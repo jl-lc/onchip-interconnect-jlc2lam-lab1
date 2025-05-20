@@ -29,4 +29,4 @@ endif
 
 #Output the grade
 echo "If you see 'GRADE,10' then you're good! :)"
-echo "GRADE,$util"
+echo "GRADE,$util" | tee -a grade.csv
