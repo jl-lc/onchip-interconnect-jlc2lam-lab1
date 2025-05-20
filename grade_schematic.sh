@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/bin/tcsh
 
 rm -f spice/eo.vec0_tr0 spice/so.vec1_tr0
 # Extract SPICE netlist and run HSPICE
@@ -16,9 +16,14 @@ paste -d' ' spice/so.1.output spice/eo.1.output > spice/tmp.hex
 
 cat spice/tmp.hex | sed 1d | head --lines=-2 > spice/output.hex
 
-sim=`diff data/golden.hex spice/output.hex | wc -l`
+set sim = `diff data/golden.hex spice/output.hex | wc -l`
 
-if [[ $sim -gt 0 ]]; then sim=0 else sim=20; fi
+if ( $sim > 0 ) then
+    set sim = 0
+else
+    set sim = 20
+endif
 
 # max 20
-echo "GRADE,$sim"
+echo "If you see 'SCHEMATIC_GRADE,20' then you're good! :)"
+echo "GRADE,$sim" | tee -a grade.csv
