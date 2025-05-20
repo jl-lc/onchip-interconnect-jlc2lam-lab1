@@ -20,6 +20,8 @@ else
     set util = 10
 endif
 
+cd ..
+
 #Output the final grade
 echo "If you see 'GRADE,10' then you're good! :)"
 echo "GRADE,$util" | tee -a grade.csv
