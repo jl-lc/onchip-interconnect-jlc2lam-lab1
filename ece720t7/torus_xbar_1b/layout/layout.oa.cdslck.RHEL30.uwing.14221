@@ -1,0 +1,16 @@
+#
+# Edit Lock-Stake file. CAUTION: Please do not change.
+#
+# Information about current Edit Lock Owner.
+#
+LockStakeVersion               1.1
+LoginName                      jlc2lam
+HostName                       uwing
+ProcessIdentifier              14221
+ProcessCreationTime_UTC        1747843974
+ProcessCreationTime_Readable   Wed May 21 16:12:54 2025 UTC
+AppIdentifier                  OA File System Design Manager
+OSType                         unix
+ReasonForPlacingEditLock       OpenAccess edit lock
+FilePathUsedToEditLock         /home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab1/ece720t7/torus_xbar_1b/layout/layout.oa.cdslck.dirlck
+TimeEditLocked                 Wed May 21 16:13:50 2025 UTC

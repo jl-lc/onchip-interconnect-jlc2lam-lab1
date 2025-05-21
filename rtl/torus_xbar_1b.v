@@ -12,7 +12,11 @@ module torus_xbar_1b
 	output wire eo
 );
 
-// YOUR CODE HERE
+  // YOUR CODE HERE
+  // not sv >:(
+
+  assign eo = w2e | p2e & ~p2e ? wi : pi;
+  assign so = n2s | p2s & ~p2s ? ni : w2s ? wi : pi;
 
 endmodule
 

@@ -65,7 +65,7 @@ void Vtop::eval_step() {
 bool Vtop::eventsPending() { return false; }
 
 uint64_t Vtop::nextTimeSlot() {
-    VL_FATAL_MT(__FILE__, __LINE__, "", "%Error: No delays in the design");
+    VL_FATAL_MT(__FILE__, __LINE__, "", "No delays in the design");
     return 0;
 }
 
@@ -94,11 +94,4 @@ unsigned Vtop::threads() const { return 1; }
 void Vtop::prepareClone() const { contextp()->prepareClone(); }
 void Vtop::atClone() const {
     contextp()->threadPoolpOnClone();
-}
-
-//============================================================
-// Trace configuration
-
-VL_ATTR_COLD void Vtop::trace(VerilatedVcdC* tfp, int levels, int options) {
-    vl_fatal(__FILE__, __LINE__, __FILE__,"'Vtop::trace()' called on model that was Verilated without --trace option");
 }

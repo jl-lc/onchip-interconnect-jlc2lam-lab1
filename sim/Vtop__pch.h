@@ -23,4 +23,6 @@
 #include "Vtop__Syms.h"
 #include "Vtop.h"
 
+// Additional include files added using '--compiler-include'
+
 #endif  // guard
