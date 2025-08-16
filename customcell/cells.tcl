@@ -47,33 +47,54 @@ set_pin_gnd -supply_name vss $cell {*}
 
 #set_gnd -cells $cell -type primary vss 0
 
-define_arc -vector {RXXRX1X0XX} -related_pin p2e -pin eo $cell
-define_arc -vector {FXXRX0X0XX} -related_pin p2e -pin eo $cell
-define_arc -vector {RXX1XRX0XX} -related_pin pi -pin eo $cell
-define_arc -vector {FXX1XFX0XX} -related_pin pi -pin eo $cell
-define_arc -vector {RXX0XXXRX1} -related_pin w2e -pin eo $cell
-define_arc -vector {FXX0XXXRX0} -related_pin w2e -pin eo $cell
-define_arc -vector {RXX0XXX1XR} -related_pin wi -pin eo $cell
-define_arc -vector {FXX0XXX1XF} -related_pin wi -pin eo $cell
+# define_arc -vector {RXXRX1X0XX} -related_pin p2e -pin eo $cell
+# define_arc -vector {FXXRX0X0XX} -related_pin p2e -pin eo $cell
+# define_arc -vector {RXX1XRX0XX} -related_pin pi -pin eo $cell
+# define_arc -vector {FXX1XFX0XX} -related_pin pi -pin eo $cell
+# define_arc -vector {RXX0XXXRX1} -related_pin w2e -pin eo $cell
+# define_arc -vector {FXX0XXXRX0} -related_pin w2e -pin eo $cell
+# define_arc -vector {RXX0XXX1XR} -related_pin wi -pin eo $cell
+# define_arc -vector {FXX0XXX1XF} -related_pin wi -pin eo $cell
 
-define_arc -vector {X0XXR1RX0X} -related_pin p2s -pin so $cell
-define_arc -vector {X0XXR0FX0X} -related_pin p2s -pin so $cell
-define_arc -vector {X0XX1RRX0X} -related_pin pi -pin so $cell
-define_arc -vector {X0XX1FFX0X} -related_pin pi -pin so $cell
-define_arc -vector {X0XX0XRXR1} -related_pin w2s -pin so $cell
-define_arc -vector {X0XX0XFXR0} -related_pin w2s -pin so $cell
-define_arc -vector {X0XXXXRX1R} -related_pin wi -pin so $cell
-define_arc -vector {X0XXXXFX1F} -related_pin wi -pin so $cell
-define_arc -vector {XR1X0XRX0X} -related_pin n2s -pin so $cell
-define_arc -vector {XR0X0XFX0X} -related_pin n2s -pin so $cell
-define_arc -vector {X1RXXXRXXX} -related_pin ni -pin so $cell
-define_arc -vector {X1FXXXFXXX} -related_pin ni -pin so $cell
+# define_arc -vector {X0XXR1RX0X} -related_pin p2s -pin so $cell
+# define_arc -vector {X0XXR0FX0X} -related_pin p2s -pin so $cell
+# define_arc -vector {X0XX1RRX0X} -related_pin pi -pin so $cell
+# define_arc -vector {X0XX1FFX0X} -related_pin pi -pin so $cell
+# define_arc -vector {X0XX0XRXR1} -related_pin w2s -pin so $cell
+# define_arc -vector {X0XX0XFXR0} -related_pin w2s -pin so $cell
+# define_arc -vector {X0XXXXRX1R} -related_pin wi -pin so $cell
+# define_arc -vector {X0XXXXFX1F} -related_pin wi -pin so $cell
+# define_arc -vector {XR1X0XRX0X} -related_pin n2s -pin so $cell
+# define_arc -vector {XR0X0XFX0X} -related_pin n2s -pin so $cell
+# define_arc -vector {X1RXXXRXXX} -related_pin ni -pin so $cell
+# define_arc -vector {X1FXXXFXXX} -related_pin ni -pin so $cell
 
-define_arc -type disable -related_pin pi -pin eo $cell
-define_arc -type disable -related_pin wi -pin eo $cell
-define_arc -type disable -related_pin pi -pin so $cell
-define_arc -type disable -related_pin wi -pin so $cell
-define_arc -type disable -related_pin ni -pin so $cell
+# define_arc -type disable -related_pin pi -pin eo $cell
+# define_arc -type disable -related_pin wi -pin eo $cell
+# define_arc -type disable -related_pin pi -pin so $cell
+# define_arc -type disable -related_pin wi -pin so $cell
+# define_arc -type disable -related_pin ni -pin so $cell
+
+# --- Arcs for output 'eo' ---
+# The primary paths to 'eo' are only active when the pull-down enables are off.
+define_arc -when "(p2e & !w2e)" -related_pin pi -pin eo $cell
+define_arc -when "(!p2e & w2e)" -related_pin wi -pin eo $cell
+
+# The timing for the enable pins themselves.
+# These directly pull down the output.
+define_arc -related_pin p2e -pin eo $cell
+define_arc -related_pin w2e -pin eo $cell
+
+# --- Arcs for output 'so' ---
+# The primary paths to 'so' are only active when the pull-down enables are off.
+define_arc -when "(p2s & !w2s & !n2s)" -related_pin pi -pin so $cell
+define_arc -when "(!p2s & w2s & !n2s)" -related_pin wi -pin so $cell
+define_arc -when "(!p2s & !w2s & n2s)" -related_pin ni -pin so $cell
+
+# The timing for the enable pins themselves.
+define_arc -related_pin p2s -pin so $cell
+define_arc -related_pin w2s -pin so $cell
+define_arc -related_pin n2s -pin so $cell
 
 define_arc -ignore -related_pin p2e -pin so $cell
 define_arc -ignore -related_pin w2e -pin so $cell

@@ -1,0 +1,48 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+Design : torus_xbar_1b
+Version: V-2023.12-SP2
+Date   : Thu May 22 00:23:41 2025
+****************************************
+
+Operating Conditions: BCCOM   Library: tcbn65gplusbc
+Wire Load Model Mode: segmented
+
+  Startpoint: w2s (input port)
+  Endpoint: so (output port)
+  Path Group: (none)
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  torus_xbar_1b      ZeroWireload          tcbn65gplusbc
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                        Fanout     Trans      Incr       Path      Attributes
+  ------------------------------------------------------------------------------------------
+  input external delay                               0.00       0.00 f
+  w2s (in)                                 0.00      0.00       0.00 f
+  w2s (net)                      1                   0.00       0.00 f
+  U5/Z (MUX3D0)                            0.01      0.04       0.04 r
+  so (net)                       1                   0.00       0.04 r
+  so (out)                                 0.01      0.00       0.04 r
+  data arrival time                                             0.04
+  ------------------------------------------------------------------------------------------
+  (Path is unconstrained)
+
+
+1

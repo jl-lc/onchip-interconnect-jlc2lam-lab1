@@ -1,0 +1,36 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
+| Date         : Thu May 22 00:23:18 2025
+| Host         : uwing running 64-bit AlmaLinux release 8.10 (Cerulean Leopard)
+| Command      : report_timing -file fpga-par-timing.txt
+| Design       : torus_xbar_1b
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack:                    inf
+  Source:                 w2e
+                            (input port)
+  Destination:            eo
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.070ns  (logic 0.124ns (5.990%)  route 1.946ns (94.010%))
+  Logic Levels:           1  (LUT3=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  w2e (IN)
+                         net (fo=0)                   0.973     0.973    w2e
+    SLICE_X56Y75         LUT3 (Prop_lut3_I2_O)        0.124     1.097 r  eo_INST_0/O
+                         net (fo=0)                   0.973     2.070    eo
+                                                                      r  eo (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
